@@ -1,134 +1,21 @@
-<!DOCTYPE html>
-<html lang="ta">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#54172a">
-  <title>பிரேம்குமார் ♥ புவனலெட்சுமி | திருமண அழைப்பிதழ்</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#651b2b"><title>பிரேம்குமார் – புவனலெட்சுமி திருமண அழைப்பிதழ்</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body>
-  <main class="site-shell">
-    <section id="introScreen" class="intro-screen">
-      <div class="intro-heading">
-        <span class="eyebrow">மதுரை மீனாட்சியம்மையின் திருவருளுடன்</span>
-        <h1>திருமண அழைப்பிதழ்</h1>
-        <p>பிரேம்குமார் <span>♥</span> புவனலெட்சுமி</p>
-      </div>
-      <div class="video-frame">
-        <video id="introVideo" playsinline preload="metadata" controls>
-          <source src="MADHURAI MEENAKSI WEDDING STARTING.mp4" type="video/mp4">
-          உங்கள் உலாவி காணொளியை இயக்க முடியவில்லை.
-        </video>
-      </div>
-      <p class="video-hint">காணொளியின் ஒலியைக் கேட்க ஒலியளவை இயக்கி Play பொத்தானை அழுத்துங்கள்.</p>
-      <button id="openInvite" class="gold-button" type="button">அழைப்பிதழைத் திறக்க</button>
-    </section>
-
-    <section id="invitation" class="invitation hidden">
-      <header class="topbar">
-        <div class="brand">பிரேம்குமார் <span>♥</span> புவனலெட்சுமி</div>
-        <button id="homeBtn" class="home-button" type="button">முகப்பு</button>
-      </header>
-      <div class="progress-wrap">
-        <div id="pageDots" class="page-dots" aria-label="நான்கு பக்கங்கள்"></div>
-        <div id="pageCount" class="page-count">பக்கம் 1 / 4</div>
-      </div>
-
-      <section class="page active" data-title="வரவேற்பு">
-        <div class="page-image hero-image">
-          <img src="images/meenakshi.jpg" alt="மதுரை மீனாட்சி அம்மன் திருக்கோவில்">
-          <span class="image-caption">மதுரை மீனாட்சி அம்மன் திருக்கோவில்</span>
-        </div>
-        <div class="page-content">
-          <div class="ornament">❦</div>
-          <p class="eyebrow">மதுரை மீனாட்சியம்மையின் திருவருளுடன்…</p>
-          <h2 class="main-heading">இனிய திருமண<br>அழைப்பிதழ்</h2>
-          <div class="gold-line"></div>
-          <div class="couple-names">ம. பிரேம்குமார் <span>♥</span> பி. புவனலெட்சுமி</div>
-          <p class="degree">M.B.A. &nbsp; • &nbsp; M.B.A.</p>
-          <div class="family-grid">
-            <div><strong>மணமகன் பெற்றோர்</strong><p>திரு. S. மாணிக்கவாசகம்<br>திருமதி. மீனா</p></div>
-            <div><strong>மணமகள் பெற்றோர்</strong><p>திரு. S. பேச்சியப்பன்<br>திருமதி. ராஜேஸ்வரி</p></div>
-          </div>
-          <p class="invite-copy">எங்கள் இல்லத்து நிச்சயதார்த்தம் மற்றும் திருமண விழாக்களில் தாங்களும் தங்கள் குடும்பத்தினரும் கலந்து கொண்டு மணமக்களை வாழ்த்தி மகிழ அன்புடன் அழைக்கிறோம்.</p>
-        </div>
-      </section>
-
-      <section class="page" data-title="நிச்சயதார்த்தம்">
-        <div class="page-image">
-          <img src="images/ssk-grand-mandapam.jpg" alt="SSK கிராண்ட் திருமண மஹால்">
-          <span class="image-caption">SSK கிராண்ட் திருமண மஹால் – விருதுநகர்</span>
-        </div>
-        <div class="page-content">
-          <div class="ornament">✧</div>
-          <p class="eyebrow">முதல் இனிய நிகழ்வு</p>
-          <h2 class="section-heading">நிச்சயதார்த்தம்</h2>
-          <p class="event-date">செவ்வாய்க்கிழமை · 09.03.2027</p>
-          <p class="auspicious-date">மாசி 25</p>
-          <div class="gold-line"></div>
-          <p class="event-time">இரவு 7.40 மணி முதல் 9.00 மணி வரை</p>
-          <p class="venue-name">SSK கிராண்ட் திருமண மஹால்</p>
-          <p class="place">விருதுநகர்</p>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=SSK+Grand+Marriage+Hall+Virudhunagar" target="_blank" rel="noopener">மண்டபத்தின் வழித்தடம் காண்க ↗</a>
-        </div>
-      </section>
-
-      <section class="page" data-title="திருமணம்">
-        <div class="page-image">
-          <img src="images/virudhunagar-meenakshi-temple.jpg" alt="விருதுநகர் திருமணத் திருக்கோவில்">
-          <span class="image-caption">விருதுநகர் அருள்மிகு ஸ்ரீ மீனாட்சி அம்மன் திருக்கோவில்</span>
-        </div>
-        <div class="page-content">
-          <div class="ornament">❀</div>
-          <p class="eyebrow">திருமங்கல நன்னாள்</p>
-          <h2 class="section-heading">திருமண விழா</h2>
-          <p class="event-date">புதன்கிழமை · 10.03.2027</p>
-          <div class="gold-line"></div>
-          <p class="event-time">காலை 9.00 மணி முதல் 10.25 மணி வரை</p>
-          <p class="venue-name">அருள்மிகு ஸ்ரீ மீனாட்சி அம்மன் திருக்கோவில்</p>
-          <p class="place">விருதுநகர்</p>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Arulmigu+Meenakshi+Amman+Temple+Virudhunagar+Tamil+Nadu" target="_blank" rel="noopener">திருக்கோவிலின் வழித்தடம் காண்க ↗</a>
-          <p class="countdown-label">திருமணத்திற்கு இன்னும்</p>
-          <div id="countdown" class="countdown">கணக்கிடப்படுகிறது…</div>
-        </div>
-      </section>
-
-      <section class="page" data-title="இதர வைபவங்கள்">
-        <div class="page-image">
-          <img src="images/srivilliputhur-andal.jpg" alt="ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் திருக்கோவில்">
-          <span class="image-caption">ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் திருக்கோவில்</span>
-        </div>
-        <div class="page-content">
-          <div class="ornament">❦</div>
-          <p class="eyebrow">உங்கள் வருகையே எங்கள் மகிழ்ச்சி</p>
-          <h2 class="section-heading">இதர வைபவங்கள்</h2>
-          <p class="venue-name">SSK கிராண்ட் திருமண மஹால்</p>
-          <p class="place">விருதுநகர்</p>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=SSK+Grand+Marriage+Hall+Virudhunagar" target="_blank" rel="noopener">மண்டபத்தின் வழித்தடம் காண்க ↗</a>
-          <div class="gold-line"></div>
-          <p class="invite-copy">குடும்பத்துடன் வருகை தந்து மணமக்களை வாழ்த்தி விழாவினைச் சிறப்பிக்க அன்புடன் வேண்டுகிறோம்.</p>
-          <div class="other-temples">
-            <img src="images/thiruparankundram.jpg" alt="திருப்பரங்குன்றம் முருகன் திருக்கோவில்">
-            <span>திருப்பரங்குன்றம் முருகன் திருக்கோவில்</span>
-            <img src="images/virudhunagar-mariamman.jpg" alt="விருதுநகர் பராசக்தி மாரியம்மன் கோவில்">
-            <span>விருதுநகர் பராசக்தி மாரியம்மன் கோவில்</span>
-          </div>
-          <a class="whatsapp-button" href="https://wa.me/9443146979?text=%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AF%87%E0%AE%AE%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AF%8D%20-%20%E0%AE%AA%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AE%B2%E0%AF%86%E0%AE%9F%E0%AF%8D%E0%AE%9A%E0%AF%81%E0%AE%AE%E0%AE%BF%20%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%A3%20%E0%AE%B5%E0%AE%BF%E0%AE%B4%E0%AE%BE%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D%20%E0%AE%95%E0%AE%B2%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%81%20%E0%AE%95%E0%AF%8A%E0%AE%B3%E0%AF%8D%E0%AE%B3%20%E0%AE%AE%E0%AE%95%E0%AE%BF%E0%AE%B4%E0%AF%8D%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%9F%E0%AE%A9%E0%AF%8D%20%E0%AE%B5%E0%AE%BE%E0%AE%B4%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener">WhatsApp மூலம் வாழ்த்து தெரிவிக்க</a>
-          <p class="closing">அன்புடன் எதிர்பார்க்கிறோம்…<br>மணமக்கள் மற்றும் இரு இல்லத்தார்</p>
-        </div>
-      </section>
-
-      <nav class="page-navigation" aria-label="அழைப்பிதழ் பக்கங்கள்">
-        <button id="prevBtn" type="button" disabled>← முந்தையது</button>
-        <button id="nextBtn" class="next-button" type="button">அடுத்தது →</button>
-      </nav>
-      <footer>இனிதே இணையும் இரு இதயங்கள் ♥</footer>
-    </section>
-  </main>
-  <script src="script.js"></script>
-</body>
-</html>
+<section id="intro" class="intro">
+  <div class="intro-video-wrap"><video id="openingVideo" autoplay playsinline preload="auto"><source src="MADHURAI MEENAKSI WEDDING STARTING.mp4" type="video/mp4"></video></div>
+  <div class="intro-copy"><p class="kicker">மதுரை மீனாட்சியம்மையின் திருவருளால்</p><h1>திருமண அழைப்பிதழ்</h1><p>ம. பிரேம்குமார் ♥ பி. புவனலெட்சுமி</p><button id="enterBtn" class="gold-btn">அழைப்பிதழைத் திறக்க</button><p class="hint" id="soundHint">காணொளி ஒலி தானாக அனுமதிக்கப்படாவிட்டால், ஒலியை இயக்க ஒருமுறை தொடவும்.</p></div>
+</section>
+<audio id="bgMusic" loop preload="auto"><source src="wedding-music.mp3" type="audio/mpeg"></audio>
+<main id="book" class="book hidden">
+ <header class="bar"><span>திருமண நல்வாழ்த்து அழைப்பிதழ்</span><button id="musicBtn" aria-label="இசையை இயக்க">♫ இசை</button></header>
+ <div class="page-area">
+  <section class="page active" data-title="அழைப்பு"><div class="page-inner"><p class="kicker">❀ சுபமஸ்து ❀</p><img class="temple" src="images/meenakshi.jpg" alt="மதுரை மீனாட்சி அம்மன் திருக்கோவில்"><h1>திருமண அழைப்பிதழ்</h1><p class="verse">மங்கலம் பொங்கிட, மணவாழ்வு சிறந்திட<br>மனமுவந்து வருகை தந்து வாழ்த்திட வேண்டுகிறோம்.</p><h2>ம. பிரேம்குமார் <i>♥</i> பி. புவனலெட்சுமி</h2><p class="degree">M.B.A. &nbsp; • &nbsp; M.B.A.</p><p class="bodycopy">எங்கள் இல்லத்து மங்கல நிகழ்வுகளான நிச்சயதார்த்தம் மற்றும் திருமண விழாவில் தாங்களும் தங்கள் குடும்பத்தினரும் கலந்து கொண்டு மணமக்களை வாழ்த்தி மகிழ அன்புடன் அழைக்கிறோம்.</p></div></section>
+  <section class="page" data-title="மணமகன்"><div class="page-inner"><p class="kicker">மணமகன் இல்லம்</p><img class="temple" src="images/thiruparankundram.jpg" alt="திருப்பரங்குன்றம் முருகன் திருக்கோவில்"><h1>மணமகன்</h1><h2>ம. பிரேம்குமார், M.B.A.</h2><div class="rule"></div><p class="bodycopy">திரு. S. மாணிக்கவாசகம் – திருமதி. மீனா அவர்களின் அன்புப் புதல்வர்.</p><p class="verse">அன்பும் பண்பும் நிறைந்து<br>இல்லற வாழ்வில் இனிதே இணைகிறார்.</p><p class="bodycopy">மணமகனை வாழ்த்தி, மணவிழாவினைச் சிறப்பிக்க அன்புடன் வரவேற்கிறோம்.</p></div></section>
+  <section class="page" data-title="மணமகள்"><div class="page-inner"><p class="kicker">மணமகள் இல்லம்</p><img class="temple" src="images/srivilliputhur-andal.jpg" alt="ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் திருக்கோவில்"><h1>மணமகள்</h1><h2>பி. புவனலெட்சுமி, M.B.A.</h2><div class="rule"></div><p class="bodycopy">திரு. S. பேச்சியப்பன் – திருமதி. ராஜேஸ்வரி அவர்களின் அன்புப் புதல்வி.</p><p class="verse">மலர்முகம் மலர, மங்கல வாழ்வு சிறக்க<br>மணக்கோலம் பூணுகிறார்.</p><p class="bodycopy">மணமகளை வாழ்த்தி, விழாவில் பங்கேற்க அன்புடன் அழைக்கிறோம்.</p></div></section>
+  <section class="page" data-title="நிச்சயதார்த்தம்"><div class="page-inner"><p class="kicker">முதல் மங்கல நிகழ்வு</p><img class="temple" src="images/virudhunagar-mariamman.jpg" alt="விருதுநகர் பராசக்தி மாரியம்மன் திருக்கோவில்"><h1>நிச்சயதார்த்தம்</h1><h2>09.03.2027 · செவ்வாய்க்கிழமை</h2><p class="verse">மாசி மாதம் 25-ஆம் நாள்</p><p class="bodycopy strong">இரவு 7.40 மணி முதல் 9.00 மணி வரை</p><div class="rule"></div><h2>SSK கிராண்ட் திருமண மஹால்</h2><img class="venue-photo" src="images/ssk-grand-mandapam.jpg" alt="SSK கிராண்ட் திருமண மஹால்"><p class="bodycopy">விருதுநகர்</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=SSK+Grand+Marriage+Hall+Virudhunagar" target="_blank" rel="noopener">மண்டப வழித்தடம் காண்க ↗</a></div></section>
+  <section class="page" data-title="திருமணம்"><div class="page-inner"><p class="kicker">திருமாங்கல்ய தாரண நன்னாள்</p><img class="temple" src="images/virudhunagar-meenakshi-temple.jpg" alt="விருதுநகர் மீனாட்சி அம்மன் திருக்கோவில்"><h1>திருமண விழா</h1><h2>10.03.2027 · புதன்கிழமை</h2><p class="verse">மாசி மாதம் 26-ஆம் நாள்</p><p class="bodycopy strong">காலை 9.00 மணி முதல் 10.25 மணி வரை</p><div class="rule"></div><h2>அருள்மிகு ஸ்ரீ மீனாட்சி அம்மன் திருக்கோவில்</h2><p class="bodycopy">விருதுநகர்</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Meenakshi+Amman+Temple+Virudhunagar" target="_blank" rel="noopener">திருக்கோவில் வழித்தடம் காண்க ↗</a></div></section>
+  <section class="page" data-title="இதர வைபவங்கள்"><div class="page-inner"><p class="kicker">மகிழ்வுடன் ஒன்றுகூடும் தருணம்</p><img class="temple" src="images/meenakshi.jpg" alt="மதுரை மீனாட்சி அம்மன் கோவில்"><h1>இதர வைபவங்கள்</h1><h2>விருந்தோம்பல்</h2><img class="venue-photo" src="images/ssk-grand-mandapam.jpg" alt="SSK கிராண்ட் திருமண மஹால்"><p class="bodycopy">இதர வைபவங்கள் மற்றும் விருந்தோம்பல் நிகழ்வுகள் SSK கிராண்ட் திருமண மஹால், விருதுநகரில் நடைபெறும்.</p><p class="verse">உற்றார் உறவினர் சூழ<br>உவகையுடன் கலந்து சிறப்பிக்க வேண்டுகிறோம்.</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=SSK+Grand+Marriage+Hall+Virudhunagar" target="_blank" rel="noopener">மண்டப வழித்தடம் காண்க ↗</a></div></section>
+  <section class="page" data-title="வாழ்த்துகள்"><div class="page-inner"><p class="kicker">தங்கள் வருகையே எங்கள் பேறு</p><img class="temple" src="images/thiruparankundram.jpg" alt="திருப்பரங்குன்றம் முருகன் திருக்கோவில்"><h1>வாழ்த்தி வருக!</h1><p class="verse">மணமக்கள் வாழ்வில் அன்பு பெருகி<br>ஆனந்தம் என்றும் நிலைத்திட<br>மனமார வாழ்த்தி வருக!</p><h2>வருகையை எதிர்நோக்குபவர்கள்</h2><p class="bodycopy strong">மணமகன் பெற்றோர்<br>S. மாணிக்கவாசகம் – மீனா</p><p class="bodycopy strong">மணமகள் பெற்றோர்<br>S. பேச்சியப்பன் – ராஜேஸ்வரி</p><a class="whatsapp" href="https://wa.me/9443146979?text=%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AF%87%E0%AE%AE%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AF%8D%20-%20%E0%AE%AA%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AE%B2%E0%AF%86%E0%AE%9F%E0%AF%8D%E0%AE%9A%E0%AF%81%E0%AE%AE%E0%AE%BF%20%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%A3%20%E0%AE%B5%E0%AE%BF%E0%AE%B4%E0%AE%BE%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D%20%E0%AE%95%E0%AE%B2%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%81%20%E0%AE%95%E0%AF%8A%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%81%20%E0%AE%B5%E0%AE%BE%E0%AE%B4%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%95%E0%AE%B3%E0%AF%8D">WhatsApp-ல் வாழ்த்து தெரிவிக்க</a><p class="verse">அன்புடன் அழைப்போர் – இரு இல்லத்தார்</p></div></section>
+ </div>
+ <nav class="nav"><button id="prev">← முந்தையது</button><span id="pageNumber">1 / 7</span><button id="next">அடுத்தது →</button></nav>
+</main><script src="script.js"></script></body></html>
