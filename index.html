@@ -583,6 +583,11 @@
                     மதுரை மீனாட்சி சுந்தரேஸ்வரர் திருவருளால் நிகழும் மங்கல கரமான சுபமுகூர்த்த நன்னாள் விழா<br>
                     <strong style="color: var(--gold-bright); font-size: 1.04rem;">இடம்: SSK கிராண்ட் திருமண மஹால், விருதுநகர்</strong>
                 </p>
+                <div style="margin: 6px 0 2px 0;">
+                    <div style="color: var(--gold); font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px;">💍 திருமண நாள் (Marriage Date)</div>
+                    <div style="color: var(--gold-bright); font-size: 1.08rem; font-weight: 800;">10-03-2027 · புதன்கிழமை (மாசி 26)</div>
+                    <div style="color: #f8fafc; font-size: 0.88rem; font-weight: 600;">காலை 9:00 - 10:25 மணி</div>
+                </div>
                 <div class="hashtag" id="disp_hashtag">#PremWedsBhuvana</div>
                 <div class="timer">
                     <div class="timer-unit"><span id="days">00</span>நாட்கள்</div>
@@ -1197,19 +1202,30 @@
         function addToCalendar() {
             const title = encodeURIComponent("பிரேம்குமார் & புவனலெட்சுமி திருமண விழா");
             const loc = encodeURIComponent("விருதுநகர் அருள்மிகு மீனாட்சிஅம்மன் உடனுறை ஸ்ரீ சொக்கநாதர் திருக்கோவில், SSK கிராண்ட் திருமண மஹால், விருதுநகர்");
-            
-            let d = new Date(targetDateTime);
-            let year = d.getUTCFullYear();
-            let month = String(d.getUTCMonth() + 1).padStart(2, '0');
-            let day = String(d.getUTCDate()).padStart(2, '0');
-            let hour = String(d.getUTCHours()).padStart(2, '0');
-            let min = String(d.getUTCMinutes()).padStart(2, '0');
-            let startFormatted = `${year}${month}${day}T${hour}${min}00Z`;
+            const details = encodeURIComponent("முகூர்த்தம்: மாசி 26 ஆம் நாள் புதன்கிழமை 10-03-2027 காலை 9:00 - 10:25 மணி. நிச்சயதார்த்தம்: 09-03-2027 மாலை 09:00 - 10:30 (SSK கிராண்ட் திருமண மஹால், விருதுநகர்).");
 
-            let endHour = String((d.getUTCHours() + 2) % 24).padStart(2, '0');
-            let endFormatted = `${year}${month}${day}T${endHour}${min}00Z`;
+            const startMs = new Date("2027-03-10T09:00:00+05:30").getTime();
+            const endMs = new Date("2027-03-10T10:25:00+05:30").getTime();
 
-            window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startFormatted}/${endFormatted}&location=${loc}`, '_blank');
+            function toUtcCalString(ms) {
+                const d = new Date(ms);
+                return (
+                    d.getUTCFullYear() +
+                    String(d.getUTCMonth() + 1).padStart(2, '0') +
+                    String(d.getUTCDate()).padStart(2, '0') + "T" +
+                    String(d.getUTCHours()).padStart(2, '0') +
+                    String(d.getUTCMinutes()).padStart(2, '0') +
+                    String(d.getUTCSeconds()).padStart(2, '0') + "Z"
+                );
+            }
+
+            const startFormatted = toUtcCalString(startMs);
+            const endFormatted = toUtcCalString(endMs);
+
+            window.open(
+                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startFormatted}/${endFormatted}&details=${details}&location=${loc}&ctz=Asia/Kolkata`,
+                '_blank'
+            );
         }
     </script>
 </body>
