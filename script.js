@@ -1,40 +1,120 @@
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-function updateCountdown() {
-  const target = new Date("2027-03-10T09:00:00+05:30").getTime();
-  const diff = Math.max(0, target - Date.now());
-  [
-    ["days", Math.floor(diff / 86400000)],
-    ["hours", Math.floor(diff / 3600000) % 24],
-    ["minutes", Math.floor(diff / 60000) % 60],
-    ["seconds", Math.floor(diff / 1000) % 60]
-  ].forEach(([id, value]) => {
-    document.getElementById(id).textContent = String(value).padStart(2, "0");
+const intro = document.getElementById("intro");
+const video = document.getElementById("introVideo");
+const invitation = document.getElementById("invitation");
+const bgMusic = document.getElementById("bgMusic");
+
+const soundBtn = document.getElementById("soundBtn");
+const skipBtn = document.getElementById("skipBtn");
+const musicBtn = document.getElementById("musicBtn");
+
+// அழைப்பிதழைத் திறக்கும் செயல்பாடு
+let invitationOpened = false;
+
+function openInvitation() {
+  if (invitationOpened) return;
+
+  invitationOpened = true;
+  intro.classList.add("hidden");
+  invitation.classList.remove("hidden");
+  musicBtn.classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+
+  bgMusic.play().then(() => {
+    musicBtn.textContent = "♫ இசை நிறுத்து";
+  }).catch(() => {
+    musicBtn.textContent = "♫ இசை இயக்கு";
   });
 }
+
+// காணொளி முடிந்ததும் அழைப்பிதழ் திறக்கும்
+video.addEventListener("ended", openInvitation);
+
+// காணொளி இயங்குவதில் பிழை ஏற்பட்டாலும் அழைப்பிதழ் திறக்கும்
+video.addEventListener("error", openInvitation);
+
+// அழைப்பிதழைத் தவிர்த்து நேரடியாகத் திறக்க
+skipBtn.addEventListener("click", openInvitation);
+
+// காணொளி ஒலி
+soundBtn.addEventListener("click", () => {
+  video.muted = !video.muted;
+
+  soundBtn.textContent = video.muted
+    ? "ஒலி இயக்கவும் 🔊"
+    : "ஒலி நிறுத்தவும் 🔇";
+
+  if (!video.muted) {
+    video.play().catch(() => {});
+  }
+});
+
+// பின்னணி இசை கட்டுப்பாடு
+musicBtn.addEventListener("click", () => {
+  if (bgMusic.paused) {
+    bgMusic.play().then(() => {
+      musicBtn.textContent = "♫ இசை நிறுத்து";
+    }).catch(() => {
+      musicBtn.textContent = "♫ இசை இயக்கு";
+    });
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = "♫ இசை இயக்கு";
+  }
+});
+
+// திருமண நாள் கவுண்ட்டவுன்
+const weddingDate = new Date("2027-03-10T09:00:00+05:30").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = weddingDate - now;
+
+  if (difference <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>திருமண நல்வாழ்த்துகள்! ❤️</h2>";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Opens WhatsApp with the guest's name and greeting pre-filled.
-// The guest must press Send inside WhatsApp.
-const form = document.getElementById("wishForm");
-const statusEl = document.getElementById("formStatus");
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const guestName = document.getElementById("guestName").value.trim();
-  const wishMessage = document.getElementById("wishMessage").value.trim();
-  if (!guestName || !wishMessage) return;
+// WhatsApp வாழ்த்து
+document.getElementById("whatsappBtn").addEventListener("click", () => {
+  const message = document.getElementById("wishMessage").value.trim();
 
-  const message =
-    "திருமண வாழ்த்து\n" +
-    "மணமக்கள்: M. பிரேம்குமார் & P. புவனலெட்சுமி\n" +
-    "பெயர்: " + guestName + "\n" +
-    "வாழ்த்து: " + wishMessage;
+  if (!message) {
+    alert("தயவுசெய்து உங்கள் வாழ்த்துச் செய்தியை எழுதுங்கள்.");
+    return;
+  }
 
-  const whatsappUrl = "https://wa.me/919443146979?text=" + encodeURIComponent(message);
-  window.location.href = whatsappUrl;
-  statusEl.textContent = "WhatsApp திறக்கப்படுகிறது. அங்கு Send பொத்தானை அழுத்தவும்.";
+  const phoneNumber = "919443146979";
+
+  const text =
+    "பிரேம்குமார் ❤️ புவனலெட்சுமி திருமண நல்வாழ்த்துகள்!\n\n" +
+    message;
+
+  const whatsappURL =
+    "https://wa.me/" + phoneNumber +
+    "?text=" + encodeURIComponent(text);
+
+  window.open(whatsappURL, "_blank");
 });
