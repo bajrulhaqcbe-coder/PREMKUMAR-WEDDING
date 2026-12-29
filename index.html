@@ -1,118 +1,147 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ta">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6f1d25">
-  <title>பிரேம்குமார் ♥ புவனலெட்சுமி | திருமண அழைப்பிதழ்</title>
-  <meta name="description" content="M. பிரேம்குமார் மற்றும் P. புவனலெட்சுமி திருமணத்திற்கு அன்புடன் அழைக்கிறோம். 10.03.2027, விருதுநகர்.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>பிரேம்குமார் ❤️ புவனலெட்சுமி | திருமண அழைப்பிதழ்</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="topline"></div>
-  <header class="nav">
-    <a class="brand" href="#home">திருமண அழைப்பிதழ்</a>
-    <button class="menu" id="menuBtn" aria-label="பட்டியல்">☰</button>
-    <nav id="navLinks">
-      <a href="#couple">மணமக்கள்</a><a href="#event">திருமண நாள்</a><a href="#venue">திருமண இடம்</a><a href="#wishes">வாழ்த்துகள்</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="mandala mandala-a">✺</div><div class="mandala mandala-b">✺</div>
-      <div class="hero-inner">
-        <div class="ganesha">ௐ</div>
-        <p class="eyebrow">ஸ்ரீ விநாயகப் பெருமான் துணை</p>
-        <div class="ornament">❧ ❦ ❧</div>
-        <p class="invite-line">இருமனம் இணையும் இனிய நன்னாள்</p>
-        <h1>M. பிரேம்குமார் <span>♥</span> P. புவனலெட்சுமி</h1>
-        <p class="degree">MBA <i>·</i> MBA</p>
-        <p class="hero-date">10 . 03 . 2027</p>
-        <p class="weekday">புதன்கிழமை</p>
-        <a class="gold-button" href="#event">திருமண விவரங்கள்</a>
-        <p class="scroll-note">கீழே உருட்டவும்　⌄</p>
-      </div>
-    </section>
+  <!-- தொடக்க காணொளி -->
+  <section id="intro" class="intro">
+    <video id="introVideo" autoplay muted playsinline>
+      <source src="MADHURAI%20MEENAKSI%20WEDDING%20STARTING.mp4" type="video/mp4">
+      உங்கள் உலாவி காணொளியை இயக்க முடியவில்லை.
+    </video>
 
-    <section class="section couple" id="couple">
-      <p class="section-kicker">WITH THE BLESSINGS OF OUR PARENTS</p>
-      <h2>மணமக்கள்</h2><div class="small-flourish">❧</div>
-      <div class="couple-grid">
-        <article class="person">
-          <div class="portrait-placeholder">ம</div>
-          <h3>M. பிரேம்குமார்</h3><p class="qualification">MBA</p>
-          <p>திரு. S. மாணிக்கவாசகம்<br>திருமதி. மீனா அவர்களின் புதல்வர்</p>
-        </article>
-        <div class="heart-divider">♥</div>
-        <article class="person">
-          <div class="portrait-placeholder">பு</div>
-          <h3>P. புவனலெட்சுமி</h3><p class="qualification">MBA</p>
-          <p>திரு. S. பேச்சியப்பன்<br>திருமதி. ராஜேஸ்வரி அவர்களின் புதல்வி</p>
-        </article>
-      </div>
-    </section>
+    <div class="intro-controls">
+      <button id="soundBtn">ஒலி இயக்கவும் 🔊</button>
+      <button id="skipBtn">அழைப்பிதழைக் காண்க →</button>
+    </div>
+    <p class="intro-note">மதுரை மீனாட்சியம்மையின் திருவருளுடன்…</p>
+  </section>
 
-    <section class="event-band" id="event">
-      <div class="event-inner">
-        <p class="section-kicker light">SAVE THE DATE</p>
-        <h2>திருமண நன்னாள்</h2>
-        <div class="date-large">10 <small>மார்ச்</small> 2027</div>
-        <p class="weekday">புதன்கிழமை</p>
-        <div class="countdown" aria-live="polite">
-          <div><strong id="days">—</strong><span>நாட்கள்</span></div>
-          <div><strong id="hours">—</strong><span>மணி</span></div>
-          <div><strong id="minutes">—</strong><span>நிமிடம்</span></div>
-          <div><strong id="seconds">—</strong><span>விநாடி</span></div>
+  <!-- அழைப்பிதழ் -->
+  <main id="invitation" class="hidden">
+
+    <header class="hero">
+      <div class="temple-symbol">❋</div>
+      <p class="blessing">மதுரை மீனாட்சியம்மையின் திருவருளுடன்</p>
+      <p class="welcome">அன்புடன் அழைக்கிறோம்</p>
+
+      <h1>திருமண நல்விழா</h1>
+      <div class="gold-line"></div>
+
+      <div class="couple">
+        <div class="person">
+          <div class="initial">பி</div>
+          <h2>ம. பிரேம்குமார்</h2>
+          <p>MBA</p>
+          <small>திரு. S. மாணிக்கவாசகம் – திருமதி. மீனா</small>
         </div>
-        <div class="muhurtham">
-          <span>திருமாங்கல்ய முகூர்த்தம்</span>
-          <strong>காலை 9.00 – 10.25 மணி</strong>
+
+        <div class="heart">♥</div>
+
+        <div class="person">
+          <div class="initial">பு</div>
+          <h2>பி. புவனலெட்சுமி</h2>
+          <p>MBA</p>
+          <small>திரு. S. பேச்சியப்பன் – திருமதி. ராஜேஸ்வரி</small>
         </div>
       </div>
-    </section>
 
-    <section class="section venue" id="venue">
-      <p class="section-kicker">WE REQUEST YOUR GRACIOUS PRESENCE</p>
-      <h2>திருமண நடைபெறும் இடம்</h2><div class="small-flourish">❧</div>
-      <div class="venue-card">
-        <div class="temple-icon">⌂</div>
-        <h3>முருகன் கோவில்</h3>
-        <p>SKP சரஸ்வதி திருமண மண்டபம்</p>
-        <p>விருதுநகர்</p>
-        <a class="outline-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SKP+Saraswathi+Marriage+Hall+Virudhunagar">Google Maps-ல் வழிகாட்டி</a>
-        <p class="map-note">வருகைக்கு முன் மண்டபத்தின் சரியான வரைபட இடத்தை உறுதிப்படுத்திக் கொள்ளவும்.</p>
+      <p class="invitation-text">
+        இரு இல்லங்களின் மகிழ்ச்சி ஒன்றிணையும் இனிய தருணத்தில்,
+        எங்கள் இல்லத்து சுபநிகழ்ச்சிகளான நிச்சயதார்த்தம் மற்றும்
+        திருமண விழா ஆகிய இரண்டிலும் தாங்களும் தங்கள் குடும்பத்தினரும்
+        கலந்து கொண்டு மணமக்களை வாழ்த்தி மகிழ அன்புடன் அழைக்கிறோம்.
+      </p>
+      <div class="down-arrow">⌄</div>
+    </header>
+
+    <!-- நிகழ்ச்சிகள் -->
+    <section class="events section">
+      <p class="section-small">SAVE THE DATE</p>
+      <h2>நிகழ்ச்சி நிரல்</h2>
+      <div class="gold-line"></div>
+
+      <div class="event-grid">
+        <article class="event-card">
+          <div class="event-icon">💍</div>
+          <h3>நிச்சயதார்த்தம்</h3>
+          <p class="event-date">09 மார்ச் 2027</p>
+          <p>செவ்வாய்க்கிழமை</p>
+          <p class="event-time">இரவு 7:40 – 9:00 மணி</p>
+          <div class="event-divider"></div>
+          <p class="venue-title">நிகழ்ச்சி நடைபெறும் இடம்</p>
+          <p>முருகன் கோவில், விருதுநகர்</p>
+        </article>
+
+        <article class="event-card featured">
+          <div class="event-icon">💐</div>
+          <h3>திருமண விழா</h3>
+          <p class="event-date">10 மார்ச் 2027</p>
+          <p>புதன்கிழமை</p>
+          <p class="event-time">காலை 9:00 – 10:25 மணி</p>
+          <div class="event-divider"></div>
+          <p class="venue-title">திருமண மண்டபம்</p>
+          <p>SKP சரஸ்வதி திருமண மண்டபம், விருதுநகர்</p>
+        </article>
       </div>
     </section>
 
-    <section class="wishes-section" id="wishes">
-      <div class="wishes-wrap">
-        <p class="section-kicker light">YOUR BLESSINGS MEAN THE WORLD TO US</p>
-        <h2>வாழ்த்துகளைப் பகிருங்கள்</h2>
-        <p class="wish-intro">மணமக்களுக்கு உங்கள் அன்பான வாழ்த்துச் செய்தியை அனுப்புங்கள்.</p>
-        <form id="wishForm">
-          <label for="guestName">உங்கள் பெயர்</label>
-          <input id="guestName" name="guestName" maxlength="80" required placeholder="உங்கள் பெயரை உள்ளிடவும்">
-          <label for="wishMessage">வாழ்த்துச் செய்தி</label>
-          <textarea id="wishMessage" name="wishMessage" maxlength="1000" required rows="4" placeholder="மணமக்களுக்கு உங்கள் வாழ்த்துகளை எழுதுங்கள்..."></textarea>
-          <button class="gold-button submit" id="sendBtn" type="submit">WhatsApp மூலம் வாழ்த்துகளை அனுப்புங்கள்</button>
-          <p id="formStatus" class="form-status" role="status"></p>
-        </form>
-        <p class="privacy-note">WhatsApp திறந்ததும் அனுப்பு பொத்தானை அழுத்தினால் உங்கள் வாழ்த்து மணமக்கள் குடும்பத்தினருக்கு வரும்.</p>
+    <!-- கவுண்ட்டவுன் -->
+    <section class="countdown-section section">
+      <p class="section-small">THE BIG DAY</p>
+      <h2>திருமணத்திற்கு இன்னும்</h2>
+      <div id="countdown" class="countdown">
+        <div><strong id="days">00</strong><span>நாட்கள்</span></div>
+        <div><strong id="hours">00</strong><span>மணி</span></div>
+        <div><strong id="minutes">00</strong><span>நிமிடங்கள்</span></div>
+        <div><strong id="seconds">00</strong><span>விநாடிகள்</span></div>
       </div>
     </section>
 
-    <section class="closing">
-      <div class="closing-symbol">❦</div>
-      <h2>தங்கள் வருகையே எங்கள் மகிழ்ச்சி</h2>
-      <p>அன்புடன் அழைக்கும் குடும்பத்தினர்</p>
-      <a class="phone-link" href="tel:+919443146979">94431 46979</a>
+    <!-- இடம் -->
+    <section class="location section">
+      <p class="section-small">YOUR PRESENCE MATTERS</p>
+      <h2>விழா நடைபெறும் இடம்</h2>
+      <p>SKP சரஸ்வதி திருமண மண்டபம், விருதுநகர்</p>
+      <a class="map-button" target="_blank"
+         href="https://www.google.com/maps/search/?api=1&query=SKP+Saraswathi+Marriage+Hall+Virudhunagar">
+         வரைபடத்தில் வழி காண்க ↗
+      </a>
     </section>
+
+    <!-- வாழ்த்து -->
+    <section class="wishes section">
+      <p class="section-small">BLESS THE COUPLE</p>
+      <h2>உங்கள் வாழ்த்துகளைப் பகிருங்கள்</h2>
+      <p>உங்கள் அன்பான வாழ்த்துகளை மணமக்களுக்குத் தெரிவியுங்கள்.</p>
+      <textarea id="wishMessage" placeholder="உங்கள் வாழ்த்துகளை இங்கே எழுதுங்கள்..."></textarea>
+      <button id="whatsappBtn" class="whatsapp-button">WhatsApp-ல் வாழ்த்து அனுப்பவும்</button>
+    </section>
+
+    <footer>
+      <div class="footer-symbol">❋</div>
+      <p>தங்களின் அன்பான வருகையும் வாழ்த்துகளும்</p>
+      <p>எங்கள் இல்லத்து விழாக்களை மேலும் சிறப்பிக்கும்!</p>
+      <h2>நன்றி! வணக்கம்!</h2>
+      <small>பிரேம்குமார் ❤️ புவனலெட்சுமி</small>
+    </footer>
+
   </main>
-  <footer>அன்புடன் அழைக்கிறோம் · பிரேம்குமார் & புவனலெட்சுமி · 2027</footer>
-  <script src="/script.js"></script>
+
+  <!-- பின்னணி இசை -->
+  <audio id="bgMusic" loop>
+    <source src="wedding-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" class="music-button hidden" aria-label="இசையை இயக்க அல்லது நிறுத்த">♫ இசை</button>
+
+  <script src="script.js"></script>
 </body>
 </html>
