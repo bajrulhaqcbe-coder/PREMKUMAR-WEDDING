@@ -523,7 +523,7 @@
     <!-- 1. கவர் திரை -->
     <div id="screen-1">
         <div class="cover-box">
-            <div class="symbol">🪔 || மதுரை மீனாட்சி அம்மன் || 🪔</div>
+            <div class="symbol">🕉️ || 卐 || 🕉️</div>
             <p style="color: var(--gold); font-size: 1.2rem; margin-bottom: 6px; font-weight: 800;">மதுரை மீனாட்சி அம்மன் திருவருள் துணை</p>
             <h2 style="font-size: 1.7rem; margin-bottom: 8px;">திருமண அழைப்பிதழ்</h2>
             <p style="margin-top: 8px; font-size: 1.05rem; color: #fef3c7; font-weight: 700;">அன்புடையீர் வணக்கம்,</p>
@@ -621,7 +621,7 @@
                 <div style="margin-top: 2px; line-height: 1.5; width: 100%;">
                     <p style="font-size: 1.02rem; color: #e2e8f0; font-weight: 700;">💍 நிச்சயதார்த்தம்:</p>
                     <p style="margin-top: 2px;">
-                        <span id="disp_reception" style="color: var(--gold-bright); font-size: 1.35rem; font-weight: 800; letter-spacing: 0.6px;">09.03.2027 · செவ்வாய்க்கிழமை<br>இரவு 07.40 - 09.00 மணிக்குள்</span>
+                        <span id="disp_reception" style="color: var(--gold-bright); font-size: 1.35rem; font-weight: 800; letter-spacing: 0.6px;">09.03.2027 · செவ்வாய்க்கிழமை</span>
                     </p>
                     
                     <hr style="margin: 8px 0; border: 0.8px dashed var(--gold);">
@@ -772,10 +772,9 @@
                     <div class="bus-card">
                         <div class="bus-card-title">2. சிவகங்கை → விருதுநகர்</div>
                         <div class="bus-detail">
-                            <strong>நாள்:</strong> 09.03.2027, செவ்வாய்க்கிழமை<br>
-                            <strong>இடம்:</strong> SKP சரஸ்வதி திருமண மண்டபம், விருதுநகர்<br>
-                            <strong>நிகழ்ச்சி நேரம்:</strong><br>
-                            <span class="bus-time-badge">இரவு 07.40 - 09.00</span>
+                            <strong>Bus Route:</strong> காளையார்கோவில் வழி<br>
+                            <strong>பேருந்து நேரம் (காலை):</strong><br>
+                            <span class="bus-time-badge">7:15, 7:30, 8:30</span>
                         </div>
                     </div>
                 </div>
@@ -892,8 +891,8 @@
         let currentAutoReply = "தங்கள் தகவலுக்கு நன்றி! தங்கள் வருகையை எதிர்பார்க்கிறோம். 🙏";
         let targetDateTime = new Date("2027-02-11T09:00:00+05:30").getTime();
 
-        let track1 = "video1.mp4";
-        let track2 = "video1.mp4";
+        let track1 = "song1.mp3";
+        let track2 = "song2.mp3";
         let videoTimer = null;
         let currentZoom = 1;
 
@@ -930,14 +929,14 @@
             document.getElementById('screen-2').style.display = 'flex';
             document.getElementById('music-btn').style.display = 'block';
 
-            /* Opening video supplies the audio; no separate song file. */
+            try { playAudioFile(track1); } catch (e) {}
 
             try {
                 const v = document.getElementById('divine_video');
                 const p = document.getElementById('divine_photo');
                 const ctrlBtn = document.getElementById('vid_ctrl_btn');
                 if (v) {
-                    v.muted = false;
+                    v.muted = true;
                     v.currentTime = 0;
                     v.play().then(() => {
                         if (videoTimer) clearTimeout(videoTimer);
@@ -971,31 +970,21 @@
         function goToMainInvitation() {
             if (videoTimer) clearTimeout(videoTimer);
             const v = document.getElementById('divine_video');
-            if (v) {
-                v.muted = false;
-                v.loop = true;
-                v.play().catch(() => {});
-            }
+            if (v) v.pause();
 
             document.getElementById('screen-2').style.display = 'none';
             document.getElementById('main-app').style.display = 'block';
             showPage(1);
 
-            /* Keep the opening video audio playing; no separate song file. */
+            try { playAudioFile(track2); } catch (e) {}
         }
 
         function toggleAudio() {
-            const v = document.getElementById('divine_video');
-            if (!v) return;
-            if (v.paused) {
-                v.muted = false;
-                v.play().catch(() => {});
-                document.getElementById('music-btn').innerText = "🔊";
-            } else if (v.muted) {
-                v.muted = false;
+            if (audio.paused) {
+                audio.play();
                 document.getElementById('music-btn').innerText = "🔊";
             } else {
-                v.muted = true;
+                audio.pause();
                 document.getElementById('music-btn').innerText = "🔇";
             }
         }
@@ -1046,7 +1035,7 @@
         }
 
         function checkAdminPassword() {
-            const pwd = prompt("நிர்வாக கடவுச்சொல்லை உள்ளிடவும்:");
+            const pwd = prompt("Admin Password உள்ளிடவும்:");
             if (pwd === "Admin@2026#Secure") { 
                 document.getElementById('admin-modal').style.display = 'block'; 
             } else if (pwd !== null && pwd.trim() !== "") { 
